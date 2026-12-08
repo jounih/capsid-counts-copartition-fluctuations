@@ -1,0 +1,896 @@
+% Capsid Partition Counts, Fixed-Size Copartition Fluctuations,
+% and Shifted Crank-Difference Asymptotics
+% Compile: pdflatex -> bibtex -> pdflatex -> pdflatex
+
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[shortlabels]{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\-}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=blue!50!black,
+    urlcolor=blue!50!black
+}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+
+% Theorem-like environments (no cleveref; explicit Theorem~\ref{} etc.)
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{example}[proposition]{Example}
+
+% Macros
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Bfun}{\mathrm{B}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\renewcommand{\Re}{\RePart}
+\renewcommand{\Im}{\ImPart}
+
+\title[Capsid Counts, Copartition Fluctuations, and Crank Asymptotics]{%
+Capsid Partition Counts, Fixed-Size Copartition Fluctuations,\\
+and Shifted Crank-Difference Asymptotics}
+
+\author{Jouni Helminen}
+\address{Independent researcher}
+\email{jouni@helminen.co}
+
+\date{December 8, 2026}
+
+\subjclass[2020]{Primary 11P82, 05A17; Secondary 11F20, 60F05, 11P83}
+
+\keywords{Capsid partitions; copartitions; asymptotic enumeration; circle method;
+Beta limit law; normal variance mixture; Ramanujan's lost notebook; crank modulo 11}
+
+\begin{document}
+
+\begin{abstract}
+Garvan and Schlosser introduced $(m,k)$-capsid partitions $\gamma(m,k,n)$ and posed the problem of determining their asymptotic behavior. Burson and Eichhorn subsequently identified capsid partitions as the complementary $a+b=m$ case of $(a,b,m)$-copartitions, establishing a marked two-variable generating function for the ground and sky part counts $(W,S)$. In a companion study of page~86 of Ramanujan's lost notebook, the $(11,3)$-capsid product $\cA_3(q)$ appears alongside the modular shift $167/264$, while the right margin carries the signed mod-11 crank-difference series $q\cB_8(q)$ with shift $191/264$.
+
+We establish the asymptotic counting and fixed-size fluctuation theory across the full three-parameter copartition family and its companion crank-difference series. First, for all positive integers $a,b,m$ with $d=\gcd(a,b,m)$ and $A=\pi^2/(6m)$, the copartition count $c(a,b,m;n)$ vanishes off $d\Z$ and satisfies $c(a,b,m;n) \sim \frac{d\,\Bfun(a/m,b/m)}{2\pi\sqrt{2mn}}\,e^{2\sqrt{An}}$ on $d\Z$, with explicit secondary-root algebraic oscillations whenever $\gcd(a,m)>1$ or $\gcd(b,m)>1$. Second, for complementary capsids $a=k$, $b=m-k$ with $\gcd(m,k)=1$, shifting $n\mapsto n+\alpha$ by $\alpha=m\bigl[\frac{1}{12}-\frac{1}{2}(\frac{k}{m}-\frac{1}{2})^2\bigr]$ captures all algebraic corrections, and the remainder $R_n$ satisfies the sharp exponential rate $\limsup_{n\to\infty} n^{-1/2}\log|R_n| = 2\sqrt{\rho A}$, where $\rho = \max\{s_m^{-2},\,1-12(m-1)/m^2\}$ and $s_m$ is the smallest integer $\ge 2$ coprime to $m$; we also extract the exact $q=-1$ oscillation, cutting the $(11,3)$ relative error at $n=15{,}000$ to $1.15\times 10^{-27}$, and deduce eventual log-concavity and Jensen hyperbolicity. Third, for a uniform $(a,b,m)$-copartition of exact size $n\in d\Z$ with $h_n=\pi\sqrt{m/(6n)}$, we prove $(e^{-h_n W}, e^{-h_n S})\Rightarrow (B,1-B)$ where $B\sim\operatorname{Beta}(a/m,b/m)$, giving $\Cov(W,S)/n\to -1/m$ in the complementary family. Fourth, for $a+b=m$, we prove the transverse $n^{1/4}$ limit law $(U_n,V_n,n^{1/4}(U_n+V_n-1))\Rightarrow (B,1-B,\sigma(B)G)$ with $G\sim\mathcal{N}(0,1)$ independent of $B$ and $\sigma^2(u)=\pi\sqrt{m/6}\,[u(1-u)-3H(u)^2/\pi^2]>0$ on $(0,1)$, where $H$ is the binary entropy. Finally, for the signed crank-difference series $q\cB_8(q)=\sum b(n)q^n$, we prove that every root of unity of order divisible by $11$ has strictly negative radial action, so the $191/264$-shifted error rate is $\pi/\sqrt{66}$ attained exclusively at $q=-1$, and extract both the $q=-1$ and $q=e^{\pm 2\pi i/3}$ oscillations, reaching relative error $5.11\times 10^{-31}$ at $n=15{,}000$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+In their combinatorial study of Ramanujan's tau function, Garvan and Schlosser~\cite[\S 2]{GarvanSchlosser2018} introduced the $(m,k)$-capsid partition numbers $\gamma(m,k,n)$ via the generating function
+\begin{equation}\label{eq:capsid-gf}
+F_{m,k}(q) := \sum_{n=0}^{\infty} \gamma(m,k,n)\,q^n
+= \frac{(q^m; q^m)_\infty}{(q^k; q^m)_\infty (q^{m-k}; q^m)_\infty}
+\qquad (0 < k < m),
+\end{equation}
+and explicitly posed the problem of determining the asymptotic behavior of $\gamma(m,k,n)$ as $n \to \infty$. Shortly thereafter, Burson and Eichhorn~\cite{BursonEichhorn2023} introduced $(a,b,m)$-copartitions for arbitrary positive integers $a,b,m$, showing that $(k,m-k,m)$-copartitions are equinumerous with $(m,k)$-capsid partitions and suggesting~\cite[\S 4.5]{BursonEichhorn2023} that the eta--theta quotient structure of~\eqref{eq:capsid-gf} might be used to attack Garvan and Schlosser's question.
+
+Geometrically, an $(a,b,m)$-copartition of $n$ consists of a pair of nonnegative integer lengths $(w,s)$---the numbers of \emph{ground} and \emph{sky} parts---contributing a base size $aw + bs + mws$, together with two ordinary partitions into multiples of $m$ having at most $w$ and $s$ parts, respectively. Equivalently, one draws a $w \times s$ rectangle, appends an ordinary Young diagram of height at most $w$ to its right and another of width at most $s$ below, and weights the resulting marked Young diagram by $m$ times its number of boxes plus $aw + bs$. Writing $Q := q^m$ and letting $W$ and $S$ denote the ground and sky part counts, the marked generating function established by Garvan--Schlosser~\cite[Proposition~2]{GarvanSchlosser2018} and Burson--Eichhorn~\cite[Theorem~3.6]{BursonEichhorn2023} is
+\begin{equation}\label{eq:copartition-gf}
+P_{a,b,m}(x,y;q) := \sum_{w,s \ge 0} \frac{x^w y^s q^{aw + bs + mws}}{(Q;Q)_w (Q;Q)_s}
+= \frac{(xy q^{a+b}; Q)_\infty}{(x q^a; Q)_\infty (y q^b; Q)_\infty}.
+\end{equation}
+Here and throughout, $(z;q)_n := \prod_{j=0}^{n-1}(1 - zq^j)$ and $(z;q)_\infty := \prod_{j=0}^\infty (1 - zq^j)$ for $|q|<1$, with $(z_1,\dots,z_r;q)_\infty := \prod_{i=1}^r (z_i;q)_\infty$. We write $c(a,b,m;n) := [q^n]P_{a,b,m}(1,1;q)$ for the total number of $(a,b,m)$-copartitions of $n$, so that $c(k,m-k,m;n) = \gamma(m,k,n)$.
+
+A parallel motivation comes from printed page~86 of Ramanujan's lost notebook~\cite[p.~406]{AndrewsBerndt2012}. In our companion study~\cite{Helminen2026LN86}, we identified the two mod-$11$ crank-dissection generating functions expanded on that sheet: on the main page and left margin sits the $(11,3)$-capsid product
+\[
+\cA_3(q) = F_{11,3}(q) = \frac{(q^{11};q^{11})_\infty}{(q^3;q^{11})_\infty (q^8;q^{11})_\infty},
+\]
+accompanied by the handwritten modular $q$-shift arithmetic $\frac{11}{12} - \frac{25}{88} = \frac{167}{264}$; in the right margin sits the signed crank-difference series
+\begin{equation}\label{eq:qB8-def}
+q\cB_8(q) := q\,\frac{(q, q^{10}, q^{11}; q^{11})_\infty}{(q^4, q^5, q^6, q^7; q^{11})_\infty}
+= \sum_{n=0}^{\infty} b(n)\,q^n,
+\end{equation}
+which carries the modular shift $191/264$ and satisfies $b(n) = M(1,11,11n+8) - M(0,11,11n+8)$ in terms of Dyson's crank counts~\cite{Borozenets2024,BringmannPandey2024,Helminen2026LN86}.
+
+The purpose of this paper is to give a complete, self-contained asymptotic and probabilistic theory for the entire three-parameter copartition family~\eqref{eq:copartition-gf}, the complementary capsid family~\eqref{eq:capsid-gf}, and the companion signed crank-difference series~\eqref{eq:qB8-def}.
+
+\subsection{Statements of the main theorems}
+
+Throughout, $\Bfun(u,v) := \Gamma(u)\Gamma(v)/\Gamma(u+v)$ denotes the Euler beta function, and for positive integers $a,b,m$ we set
+\begin{equation}\label{eq:base-params}
+d := \gcd(a,b,m), \qquad A := \frac{\pi^2}{6m}, \qquad h_n := \pi\sqrt{\frac{m}{6n}}.
+\end{equation}
+
+\begin{theorem}[All-parameter leading count and secondary-root oscillations]\label{thm:all-param-count}
+Fix positive integers $a,b,m$, and let $d = \gcd(a,b,m)$ and $A = \pi^2/(6m)$. Then $c(a,b,m;n) = 0$ whenever $d \nmid n$, and as $n \to \infty$ through multiples of $d$,
+\begin{equation}\label{eq:all-param-leading}
+c(a,b,m;n) \sim L_{a,b,m}(n) := \frac{d\,\Bfun(a/m, b/m)}{2\pi\sqrt{2mn}}\,e^{2\sqrt{An}}.
+\end{equation}
+Moreover, when $d = 1$, writing $\alpha_0 := a/m$, $\beta_0 := b/m$, and $t := \sqrt{A/n} = \pi/\sqrt{6mn}$, we have
+\begin{equation}\label{eq:secondary-arcs}
+\begin{aligned}
+\frac{c(a,b,m;n)}{L_{a,b,m}(n)}
+&= 1 + \frac{\Gamma(\alpha_0+\beta_0)}{\Gamma(\beta_0)}
+  \sum_{\substack{\zeta^m=1,\,\zeta\neq 1 \\ \zeta^a=1}}
+  \zeta^{-n} \left(\frac{mt}{1-\zeta^b}\right)^{\alpha_0} \\
+&\quad + \frac{\Gamma(\alpha_0+\beta_0)}{\Gamma(\alpha_0)}
+  \sum_{\substack{\zeta^m=1,\,\zeta\neq 1 \\ \zeta^b=1}}
+  \zeta^{-n} \left(\frac{mt}{1-\zeta^a}\right)^{\beta_0}
+  + O(t),
+\end{aligned}
+\end{equation}
+where powers take principal branches.
+\end{theorem}
+
+The secondary sums in~\eqref{eq:secondary-arcs} are empty if and only if $\gcd(a,m)=\gcd(b,m)=1$, in which case the relative error is $O(n^{-1/2})$. Whenever $m$ shares a nontrivial factor with just one of $a$ or $b$, secondary $m$th roots of unity produce algebraic oscillations of order $n^{-\alpha_0/2}$ or $n^{-\beta_0/2}$ at the full exponential scale $e^{2\sqrt{An}}$; for $(a,b,m)=(2,3,6)$, the root $\zeta=-1$ induces a parity oscillation of size $O(n^{-1/6})$ that causes consecutive ratios $c(2,3,6;n)/L_{2,3,6}(n)$ at $n=4799$ and $n=4800$ to jump between $0.787$ and $1.313$ (Section~\ref{sec:all-param}).
+
+In the complementary capsid case $a=k$, $b=m-k$, the Jacobi triple product transforms~\eqref{eq:capsid-gf} into a weight-$-\frac{1}{2}$ modular quotient, allowing all algebraic corrections to be absorbed into a single rational shift of $n$ and yielding the exact exponential rate of the remainder.
+
+\begin{theorem}[Complementary capsids: shifted asymptotics, sharp error rate, and first oscillation]\label{thm:capsid-sharp}
+Fix integers $0 < k < m$ with $\gcd(m,k)=1$, and set
+\begin{equation}\label{eq:capsid-alpha}
+a := \frac{k}{m}, \qquad A := \frac{\pi^2}{6m}, \qquad
+\alpha := m\left(\frac{1}{12} - \frac{1}{2}\Bigl(a - \frac{1}{2}\Bigr)^2\right).
+\end{equation}
+Let $s_m$ be the smallest integer $\ge 2$ coprime to $m$, and define
+\begin{equation}\label{eq:capsid-rho}
+\rho := \max\!\left\{\frac{1}{s_m^2},\; 1 - \frac{12(m-1)}{m^2}\right\} \in (0,1).
+\end{equation}
+For all sufficiently large integers $n$ (specifically $n > -\alpha$), set $s := n + \alpha$ and define the shifted principal approximation and remainder by
+\begin{equation}\label{eq:capsid-main}
+M_{m,k}(n) := \frac{\exp\bigl(2\sqrt{As}\bigr)}{2\sin(\pi k/m)\sqrt{2ms}}, \qquad
+R_{m,k}(n) := \gamma(m,k,n) - M_{m,k}(n).
+\end{equation}
+Then:
+\begin{enumerate}[(a)]
+\item The remainder satisfies the sharp exponential error rate
+\begin{equation}\label{eq:capsid-limsup}
+\limsup_{n\to\infty} \frac{\log|R_{m,k}(n)|}{\sqrt{n}} = 2\sqrt{\rho A},
+\end{equation}
+with the convention $\log 0 = -\infty$.
+\item If $m$ is odd and $e$ denotes the even element of $\{k, m-k\}$, then $s_m = 2$, and the $q=-1$ contribution to $\gamma(m,k,n)$ is
+\begin{equation}\label{eq:capsid-T2}
+T_{m,k}^{(2)}(n) := (-1)^n \frac{\exp\bigl(\sqrt{As}\bigr)}{2\sin(\pi e/(2m))\sqrt{4ms}}.
+\end{equation}
+In particular, for $(m,k)=(11,3)$ we have $\alpha = \frac{167}{264}$, $e=8$, and subtracting $T_{11,3}^{(2)}(n)$ lowers the residual rate from $\sqrt{A} = \pi/\sqrt{66}$ to the sharp value $\frac{2}{3}\sqrt{A}$.
+\item For arbitrary $0 < k < m$ with $g := \gcd(m,k)$, $\gamma(m,k,n) = 0$ unless $g \mid n$, and $\gamma(m,k,gn) = \gamma(m/g, k/g, n)$ identically. On the support $g\Z_{\ge 0}$, the sequence $\{\gamma(m,k,gn)\}_{n\ge 0}$ is eventually strictly log-concave, and for every fixed $d \ge 1$ the degree-$d$ Jensen polynomials $J_n^{d}(X) := \sum_{j=0}^d \binom{d}{j}\gamma(m,k,g(n+j))X^j$ have only real roots for all sufficiently large $n$.
+\end{enumerate}
+\end{theorem}
+
+Note that $\alpha$ can be negative when $m \ge 25$ and $k$ is close to $1$ or $m-1$ (for instance, $\alpha = -601/744$ at $(m,k)=(31,1)$); restricting to $n \ge N > -\alpha$ ensures $s = n + \alpha > 0$ cleanly throughout.
+
+We now turn to the probabilistic geometry of a copartition chosen uniformly at random from the set of all $(a,b,m)$-copartitions of an \emph{exact} size $n \in d\Z_{>0}$. Write $\PP_n$ and $\E_n$ for probability and expectation under this uniform measure, and define the rescaled boundary coordinates
+\begin{equation}\label{eq:UV-def}
+U_n := e^{-h_n W}, \qquad V_n := e^{-h_n S}, \qquad h_n = \pi\sqrt{\frac{m}{6n}}.
+\end{equation}
+
+\begin{theorem}[Fixed-size Beta limit law for all copartition parameters]\label{thm:beta-law}
+Fix positive integers $a,b,m$ with $d = \gcd(a,b,m)$. As $n \to \infty$ through multiples of $d$,
+\begin{equation}\label{eq:beta-weak}
+(U_n, V_n) \Longrightarrow (B, 1-B), \qquad B \sim \operatorname{Beta}(a/m, b/m).
+\end{equation}
+Consequently:
+\begin{enumerate}[(a)]
+\item The rectangular area fraction $mWS/n$ converges in distribution to $\frac{6}{\pi^2}\log B \log(1-B)$, supported on $[0, \frac{6}{\pi^2}\log^2 2]$ (with upper endpoint $\approx 0.2920$).
+\item The scaled length difference $h_n(W-S)$ converges in distribution to $\log\bigl(\frac{1-B}{B}\bigr)$, which has density $\frac{e^{(b/m)x}}{\Bfun(a/m,b/m)(1+e^x)^{(a+b)/m}}$ on $\R$.
+\item In the complementary family $a+b=m$, all fixed mixed moments of $(h_n W, h_n S)$ converge to those of $(-\log B, -\log(1-B))$. In particular,
+\[
+\lim_{\substack{n\to\infty \\ d\mid n}} \frac{\Cov_n(W,S)}{n}
+= -\frac{6}{\pi^2 m}\,\psi_1(1) = -\frac{1}{m}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:beta-law} concentrates $(U_n,V_n)$ onto the classical Vershik partition limit curve $U + V = 1$, while leaving the position $B$ along that curve genuinely random. Resolving the transverse displacement $U_n + V_n - 1$ at scale $n^{-1/4}$ reveals a non-Gaussian normal variance mixture whose conditional variance is reduced by the binary entropy
+\[
+H(u) := -u\log u - (1-u)\log(1-u) \qquad (u \in [0,1],\quad 0\log 0 := 0)
+\]
+due to conditioning on the exact size $n$.
+
+\begin{theorem}[Transverse $n^{1/4}$ normal variance mixture]\label{thm:transverse}
+Fix integers $0 < k < m$, let $a = k/m$, $b = 1-a$, and $g = \gcd(m,k)$. Let $B \sim \operatorname{Beta}(a,b)$ and let $G \sim \mathcal{N}(0,1)$ be independent of $B$. Define
+\begin{equation}\label{eq:sigma-def}
+\sigma^2(u) := \pi\sqrt{\frac{m}{6}}\left[u(1-u) - \frac{3}{\pi^2}H(u)^2\right]
+\qquad (u \in [0,1]).
+\end{equation}
+Then $\sigma^2(u) > 0$ for every $u \in (0,1)$, and as $n \to \infty$ through multiples of $g$,
+\begin{equation}\label{eq:transverse-weak}
+\bigl(U_n,\, V_n,\, n^{1/4}(U_n + V_n - 1)\bigr)
+\Longrightarrow \bigl(B,\, 1-B,\, \sigma(B)G\bigr),
+\end{equation}
+with convergence of all fixed joint moments. In particular, for every continuous $f$ on $[0,1]^2$,
+\[
+\lim_{\substack{n\to\infty \\ g\mid n}} \sqrt{n}\,\E_n\bigl[f(U_n,V_n)(U_n+V_n-1)^2\bigr]
+= \E\bigl[f(B,1-B)\,\sigma^2(B)\bigr].
+\]
+\end{theorem}
+
+Finally, we analyze the companion right-margin function $q\cB_8(q)$ from Lost Notebook page~86 and the five-member repeated-letter family in Ramanujan's mod-$11$ crank dissection (Entry~3.7.1~\cite[p.~70]{AndrewsBerndt2012}). Unlike $F_{11,3}(q)$, $q\cB_8(q)$ is \emph{not} an unsigned copartition count: its coefficient $b(2) = -1$ is negative, and its radial action at every root of unity of order divisible by $11$ is strictly negative.
+
+\begin{theorem}[Signed crank-difference asymptotics for $q\cB_8(q)$]\label{thm:B8-asymptotics}
+Let $q\cB_8(q) = \sum_{n=0}^{\infty} b(n)q^n$ be given by~\eqref{eq:qB8-def}, and set $A := \pi^2/66$, $\alpha_{\cB} := 191/264$, and $s := n + \alpha_{\cB}$. Define
+\begin{align}
+M_{\cB}(n) &:= \frac{\sin(\pi/11)}{2\sin(4\pi/11)\sin(5\pi/11)\sqrt{22s}}\,e^{2\sqrt{As}},
+\label{eq:B8-main}\\
+T_{2,n}^{(\cB)} &:= (-1)^{n+1}\,\frac{\sin(5\pi/11)}{2\sin(2\pi/11)\sin(3\pi/11)\sqrt{44s}}\,e^{\sqrt{As}},
+\label{eq:B8-T2}\\
+T_{3,n}^{(\cB)} &:= \frac{\sin(4\pi/11)}{\sin(2\pi/11)\sin(5\pi/11)\sqrt{66s}}
+  \cos\!\left(\frac{2\pi n}{3} - \frac{11\pi}{18}\right) e^{\frac{2}{3}\sqrt{As}}.
+\label{eq:B8-T3}
+\end{align}
+Then:
+\begin{enumerate}[(a)]
+\item For every root of unity $\zeta = e^{2\pi i v/\ell}$ with $\gcd(v,\ell)=1$,
+\[
+\lim_{t\to 0^+} \frac{t\log|q\cB_8(\zeta e^{-t})|}{A}
+= \begin{cases}
+  \ell^{-2}, & 11 \nmid \ell, \\[4pt]
+  (\ell/11)^{-2}\,r_{11}(v), & 11 \mid \ell,
+\end{cases}
+\]
+where $r_{11}(v)$ takes values exclusively in the negative set
+\[
+\left\{-\frac{455}{121},\; -\frac{119}{121},\; -\frac{71}{121},\; -\frac{47}{121},\; -\frac{23}{121}\right\}.
+\]
+\item Consequently, the second-largest radial action is $\rho = 1/4$, attained exclusively at $q = -1$, and
+\[
+\limsup_{n\to\infty} \frac{\log|b(n) - M_{\cB}(n)|}{\sqrt{n}} = \sqrt{A} = \frac{\pi}{\sqrt{66}}.
+\]
+\item Removing $T_{2,n}^{(\cB)}$ lowers the sharp residual exponential rate to $\frac{2}{3}\sqrt{A}$ (attained at $q = e^{\pm 2\pi i/3}$), and removing $T_{2,n}^{(\cB)} + T_{3,n}^{(\cB)}$ lowers it to $\frac{1}{2}\sqrt{A}$ (attained at $q = \pm i$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Relation to prior work]
+Garvan and Schlosser~\cite[\S 2]{GarvanSchlosser2018} introduced $\gamma(m,k,n)$ and posed the asymptotic problem; Burson and Eichhorn~\cite{BursonEichhorn2023,BursonEichhorn2022} established the copartition bijection,~\eqref{eq:copartition-gf}, and parity/crank results. Among general product asymptotics, Chern~\cite{Chern2019} treats pure eta-quotients (covering only $(m,k)=(2,1)$ via $F_{2,1}(q)=(q^2;q^2)_\infty^3/(q;q)_\infty^2$), while Chern~\cite{Chern2021} treats paired products without the unpaired $(q^m;q^m)_\infty$ factor; Bringmann--Craig--Nazaroglu~\cite{BringmannCraigNazaroglu2024} and Schlosser--Zhou~\cite{SchlosserZhou2025} develop Ingham-type frameworks for related partition statistics. On the probabilistic side, classical limit shapes and Gaussian boundary fluctuations of ordinary uniform partitions are due to Vershik~\cite{Vershik1996}, Pittel~\cite{Pittel1997}, and Yakubovich~\cite{Yakubovich2012}, while the Boltzmann $q$-Hahn Beta limit appears in Barraquand--Corwin~\cite[Proposition~3.1]{BarraquandCorwin2017}. Conditioning on an exact integer size $n$ and establishing the joint Beta law and entropy-reduced $n^{1/4}$ normal variance mixture (Theorems~\ref{thm:beta-law} and~\ref{thm:transverse}) appear to be new. Finally, Borozenets~\cite{Borozenets2024} and Bringmann--Pandey~\cite{BringmannPandey2024} proved rank--crank inequalities modulo $11$, whereas Theorem~\ref{thm:B8-asymptotics} gives the exact $191/264$-shifted asymptotic, negative $11$th-root spectrum, and $\ell=2,3$ oscillations for $q\cB_8(q)$ and its Entry~3.7.1 siblings.
+\end{remark}
+
+\section{Leading Count and Secondary Arcs for All Parameters}\label{sec:all-param}
+
+In this section we prove Theorem~\ref{thm:all-param-count} and simultaneously establish the uniform marked-product saddle-point estimate needed for Theorem~\ref{thm:beta-law}.
+
+\subsection{Support reduction and positive-sum minor-arc bound}
+
+Fix positive integers $a,b,m$ with $d=\gcd(a,b,m)$. In~\eqref{eq:copartition-gf}, every exponent of $q$ in the double sum is divisible by $d$, so $c(a,b,m;n)=0$ whenever $d\nmid n$. Replacing $(a,b,m,n)$ by $(a/d,b/d,m/d,n/d)$ leaves $w,s$, $h_n=\pi\sqrt{m/(6n)}$, and both sides of~\eqref{eq:all-param-leading} invariant (since $A=\pi^2/(6m)$ scales by $d$ while $n$ scales by $1/d$, and $\frac{d}{\sqrt{mn}}$ is invariant). Thus we assume without loss of generality that $d = 1$.
+
+Set $A := \pi^2/(6m)$, $t := \sqrt{A/n} = \pi/\sqrt{6mn}$, and fix real marks $u,v \ge 0$ with
+\[
+x := e^{-mtu} \in (0,1], \qquad y := e^{-mtv} \in (0,1].
+\]
+Write $P(x,y;q) := P_{a,b,m}(x,y;q)$. By Cauchy's integral formula on the circle $q = e^{-t+i\theta}$ ($-\pi \le \theta \le \pi$),
+\begin{equation}\label{eq:cauchy-marked}
+[q^n]P(e^{-mtu}, e^{-mtv}; q)
+= \frac{1}{2\pi} \int_{-\pi}^{\pi} P(e^{-mtu}, e^{-mtv}; e^{-t+i\theta})\,e^{nt - in\theta}\,d\theta.
+\end{equation}
+Fix $0 < \epsilon < 1/6$ and let $\mathfrak{M}$ denote the union of the $m$ major arcs
+\[
+\mathfrak{M} := \bigcup_{r=0}^{m-1} \left\{\theta \in [-\pi,\pi] : \dist\bigl(\theta - \tfrac{2\pi r}{m},\, 2\pi\Z\bigr) \le t^{3/2-\epsilon}\right\},
+\]
+with minor-arc complement $\mathfrak{m} := [-\pi,\pi] \setminus \mathfrak{M}$.
+
+\begin{lemma}[Positive-sum minor-arc bound]\label{lem:minor-arcs}
+There exists a constant $c_3 > 0$, depending only on $a,b,m$, such that for all sufficiently small $t > 0$, all $u,v \ge 0$, and all $\theta \in \mathfrak{m}$,
+\begin{equation}\label{eq:minor-bound}
+\bigl|P(e^{-mtu}, e^{-mtv}; e^{-t+i\theta})\bigr|
+\le P(1,1;e^{-t})\,\exp\bigl(-c_3 t^{-2\epsilon}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $c > 0$ be a small constant to be chosen shortly, and set $J := \lfloor c/t \rfloor$. We split the double sum~\eqref{eq:copartition-gf} into the box $w,s < J$ and its complement $\max(w,s) \ge J$.
+
+For $w,s < J$, since $0 < x,y \le 1$ and $|(Q;Q)_w| \ge (e^{-mt}; e^{-mt})_J$ for $q = e^{-t+i\theta}$, the sum of moduli over $w,s < J$ is bounded above by
+\[
+J^2 \prod_{j=1}^{J} (1 - e^{-jmt})^{-2}
+= J^2 \exp\!\left(2\sum_{j=1}^{J} \bigl(-\log(1 - e^{-jmt})\bigr)\right).
+\]
+Because $v \mapsto -\log(1 - e^{-v})$ is strictly decreasing on $(0,\infty)$, the right-endpoint Riemann sum is bounded by the integral:
+\[
+2\sum_{j=1}^{J} \bigl(-\log(1 - e^{-jmt})\bigr)
+\le \frac{2}{mt} \int_{0}^{mc} \bigl(-\log(1 - e^{-v})\bigr)\,dv.
+\]
+Since $\int_0^\infty (-\log(1-e^{-v}))\,dv = \pi^2/6$, choosing $c > 0$ sufficiently small makes the exponent strictly smaller than $(A - \delta)/t$ for some $\delta > 0$. By the principal-root estimate in Lemma~\ref{lem:local-prod} below, $P(1,1;e^{-t}) \asymp t^{-1/2} e^{A/t}$, so the small-index box is $O(P(1,1;e^{-t})e^{-\delta/(2t)})$.
+
+For each summand with $\max(w,s) \ge J$, at least one of the two denominators $(Q;Q)_w$, $(Q;Q)_s$ contains the factor $1 - q^{mj}$ for every integer $j$ in the range $J/2 \le j \le J$. Comparing this summand at $q = e^{-t+i\theta}$ to the corresponding positive summand at $q = e^{-t}$ (with $x=y=1$), all remaining factors have modulus ratio at most $1$, while for $J/2 \le j \le J$ the radius $r_j := e^{-jmt}$ lies in the compact subinterval $[e^{-mc}, e^{-mc/2}] \subset (0,1)$. Using the identity
+\[
+|1 - r_j e^{ijm\theta}|^2 = (1 - r_j)^2 + 4 r_j \sin^2(jm\theta/2),
+\]
+there is a constant $c_1 > 0$ (depending only on $m$ and $c$) such that
+\[
+\frac{1 - r_j}{|1 - r_j e^{ijm\theta}|}
+\le \exp\bigl(-c_1 \sin^2(jm\theta/2)\bigr)
+\qquad (J/2 \le j \le J).
+\]
+Summing over $\max(w,s) \ge J$ gives a ratio relative to $P(1,1;e^{-t})$ of at most
+\[
+\exp\!\left(-c_1 \sum_{J/2 \le j \le J} \sin^2(jm\theta/2)\right).
+\]
+Set $\delta_\theta := \dist(m\theta, 2\pi\Z) \in [0,\pi]$. We claim that
+\begin{equation}\label{eq:sine-sum}
+\sum_{J/2 \le j \le J} \sin^2(jm\theta/2) \ge c_2 J \min(1, J^2 \delta_\theta^2)
+\end{equation}
+for a uniform constant $c_2 > 0$. Indeed, if $J\delta_\theta \le \pi/2$, then $\sin(jm\theta/2) \ge \frac{1}{\pi} j\delta_\theta$ gives a sum $\gg J^3\delta_\theta^2$. If $\delta_\theta$ is large enough that $J\delta_\theta \ge K$ (for a fixed large $K$), summing the geometric progression $\sum \cos(jm\theta)$ gives $\frac{1}{2}(J/2) + O(1/\delta_\theta) \gg J$. On the intervening compact interval $\pi/2 \le J\delta_\theta \le K$, the normalized sum $J^{-1}\sum_{J/2 \le j \le J} \sin^2(\frac{j}{J}\cdot \frac{J\delta_\theta}{2})$ converges uniformly to the strictly positive integral $\int_{1/2}^{1} \sin^2(x \cdot \frac{J\delta_\theta}{2})\,dx > 0$. This proves~\eqref{eq:sine-sum}.
+
+On $\mathfrak{m}$, we have $\delta_\theta \ge m t^{3/2-\epsilon}$ (for $t$ small), so $J^2\delta_\theta^2 \gg t^{1-2\epsilon}$ and $J \min(1, J^2\delta_\theta^2) \gg t^{-2\epsilon}$. Combining the two ranges yields~\eqref{eq:minor-bound}.
+\end{proof}
+
+\subsection{Local product asymptotics and major-arc evaluation}
+
+Near an $m$th root of unity $\zeta$, write $q = \zeta e^{-z}$ with $z = t - i\phi$ and $|\phi| \le t^{3/2-\epsilon}$. Put $h := mz$, $\alpha_0 := a/m$, $\beta_0 := b/m$,
+\[
+c_1 := \alpha_0 + u\,\frac{t}{z}, \qquad c_2 := \beta_0 + v\,\frac{t}{z}, \qquad
+\xi := \zeta^a, \qquad \eta := \zeta^b.
+\]
+Then the three infinite-product factors in~\eqref{eq:copartition-gf} have the form $(\lambda e^{-ch}; e^{-h})_\infty$ with $(\lambda, c)$ equal to $(\xi, c_1)$, $(\eta, c_2)$, and $(\xi\eta, c_1+c_2)$, respectively.
+
+\begin{lemma}[Local Pochhammer asymptotics]\label{lem:local-prod}
+Fix a root of unity $\lambda$ and a compact subset $K \subset \{\Re c > 0\}$. Uniformly for $c \in K$ and $|\phi| \le t^{3/2-\epsilon}$ as $t \to 0^+$, with principal branches of powers and logarithms,
+\begin{equation}\label{eq:poch-asymp}
+(\lambda e^{-ch}; e^{-h})_\infty
+= \begin{cases}
+\dfrac{\sqrt{2\pi}}{\Gamma(c)}\,h^{1/2-c}\,e^{-\pi^2/(6h)}\bigl(1 + O(|h|)\bigr), & \lambda = 1, \\[8pt]
+(1-\lambda)^{1/2-c}\,\exp\!\bigl(-\Li_2(\lambda)/h\bigr)\bigl(1 + O(|h|)\bigr), & \lambda \neq 1,
+\end{cases}
+\end{equation}
+and the error $O(|h|)$ may be replaced by $O(|h|^{1/2})$ uniformly across any strip; retaining the $s=-1$ Mellin residue gives the exact $O(|h|)$ error above.
+\end{lemma}
+
+\begin{proof}
+For $\Re h > 0$ and $\Re c > 0$, expanding the logarithm and applying Mellin inversion $e^{-w} = \frac{1}{2\pi i}\int_{(2)} \Gamma(s)w^{-s}\,ds$ yields
+\[
+\log(\lambda e^{-ch}; e^{-h})_\infty
+= -\sum_{r=1}^{\infty} \frac{\lambda^r}{r} \sum_{\ell=0}^{\infty} e^{-r(\ell+c)h}
+= -\frac{1}{2\pi i} \int_{(2)} \Gamma(s)\,\zeta(s,c)\,\Li_{s+1}(\lambda)\,h^{-s}\,ds.
+\]
+Since $\lambda$ is a root of unity of some order $L \ge 1$, $\Li_{s+1}(\lambda)$ is a finite linear combination of Hurwitz zeta functions $\zeta(s+1, j/L)$ ($1 \le j \le L$), hence meromorphic on $\C$ with polynomial growth on vertical strips. For $\lambda = 1$, $\Li_{s+1}(1) = \zeta(s+1)$ has a simple pole at $s=0$; for $\lambda \neq 1$, $\Li_{s+1}(\lambda)$ is entire with $\Li_1(\lambda) = -\log(1-\lambda)$ and $\Li_0(\lambda) = \frac{\lambda}{1-\lambda}$.
+
+Shifting the contour left to $\Re s = -3/2$ crosses poles at $s = 1, 0, -1$. At $s=1$, the residue of $-\Gamma(s)\zeta(s,c)\Li_{s+1}(\lambda)h^{-s}$ is $-\Li_2(\lambda)/h$ (which equals $-\pi^2/(6h)$ when $\lambda=1$). At $s=0$:
+\begin{itemize}
+\item When $\lambda = 1$, $\Gamma(s)\zeta(s+1) = s^{-2} + O(1)$ (the Euler--Mascheroni constants cancel identically) and $\zeta(s,c) = (\frac{1}{2}-c) + \log\frac{\Gamma(c)}{\sqrt{2\pi}}\,s + O(s^2)$, so the residue is $(\frac{1}{2}-c)\log h + \log\frac{\sqrt{2\pi}}{\Gamma(c)}$.
+\item When $\lambda \neq 1$, $\Gamma(s)$ has a simple pole of residue $1$ at $s=0$, giving residue $-\zeta(0,c)\Li_1(\lambda) = (\frac{1}{2}-c)\log(1-\lambda)$.
+\end{itemize}
+At $s=-1$, the residue is $O(|h|)$ uniformly for $c \in K$. On the line $\Re s = -3/2$, Stirling's formula gives exponential decay $e^{-\frac{\pi}{2}|\Im s|}$ while $|\arg h| = O(t^{1/2-\epsilon}) = o(1)$ and $|\arg(\ell+c)|$ is uniformly bounded away from $\pi/2$, so the shifted integral is $O(|h|^{3/2})$. Exponentiating yields~\eqref{eq:poch-asymp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-param-count}]
+Assume $d=1$ and fix $u,v \ge 0$. At the principal root $\zeta = 1$, we have $\xi = \eta = \xi\eta = 1$, so Lemma~\ref{lem:local-prod} gives uniformly on $|\phi| \le t^{3/2-\epsilon}$:
+\begin{equation}\label{eq:principal-local}
+P(e^{-mtu}, e^{-mtv}; e^{-z})
+= \frac{\Bfun(c_1, c_2)}{\sqrt{2\pi m}}\,z^{-1/2}\,e^{A/z}\bigl(1 + O(|z|)\bigr).
+\end{equation}
+On $|\phi| \le t^{3/2-\epsilon}$, we have $c_1 = \alpha_0 + u + O(|\phi|/t)$, $c_2 = \beta_0 + v + O(|\phi|/t)$, and
+\[
+nz + \frac{A}{z} = \frac{2A}{t} - \frac{A\phi^2}{t^3} + O\!\left(\frac{|\phi|^3}{t^4}\right).
+\]
+Since $0 < \epsilon < 1/6$, $|\phi|^3/t^4 \le t^{1/2-3\epsilon} \to 0$. Substituting $\phi = t^{3/2}y$ and integrating over $|y| \le t^{-\epsilon}$ gives
+\begin{equation}\label{eq:principal-integral}
+\frac{1}{2\pi}\int_{-t^{3/2-\epsilon}}^{t^{3/2-\epsilon}}
+P(e^{-mtu}, e^{-mtv}; e^{-t+i\phi})\,e^{n(t-i\phi)}\,d\phi
+= \frac{\Bfun(\alpha_0+u, \beta_0+v)}{2\pi\sqrt{2mn}}\,e^{2\sqrt{An}}\bigl(1 + O(t)\bigr),
+\end{equation}
+where the $O(t)$ relative error holds because the $O(t^{1/2})$ terms in the Taylor expansion of $z^{-1/2}\Bfun(c_1,c_2)$ times $\exp(O(|\phi|^3/t^4))$ are odd in $y$ and integrate to zero against $e^{-Ay^2}$, while the Gaussian tail $|y| > t^{-\epsilon}$ is $O(e^{-At^{-2\epsilon}})$.
+
+Now consider any nontrivial $m$th root of unity $\zeta \neq 1$. Since $d = \gcd(a,b,m) = 1$, we cannot have both $\xi = \zeta^a = 1$ and $\eta = \zeta^b = 1$. There are two cases:
+
+\emph{Case 1: $\xi \neq 1$ and $\eta \neq 1$.} Write $\xi = e^{2\pi i X}$ and $\eta = e^{2\pi i Y}$ with $X,Y \in (0,1)$. By Lemma~\ref{lem:local-prod}, the exponential factor on the $\zeta$-arc is $\exp(D/h)$ with $D = \Li_2(\xi) + \Li_2(\eta) - \Li_2(\xi\eta)$. Using the Fourier--Bernoulli identity $\Re \Li_2(e^{2\pi i x}) = \pi^2(\frac{1}{6} - x(1-x))$ for $x \in [0,1]$ (valid also at $x=0$ when $\xi\eta=1$), a direct check gives
+\[
+\frac{\pi^2}{6} - \Re D = 2\pi^2 \begin{cases}
+  XY, & X + Y \le 1, \\
+  (1-X)(1-Y), & X + Y \ge 1,
+\end{cases}
+\]
+which is strictly positive. Because $\phi/t = o(1)$, the contribution of every such arc is exponentially smaller than $e^{2\sqrt{An}}$ (uniformly in $u,v \ge 0$).
+
+\emph{Case 2: $\xi = 1 \neq \eta$ (or symmetrically $\eta = 1 \neq \xi$).} When $\xi = 1 \neq \eta$, we have $\xi\eta = \eta \neq 1$, so the two nonprincipal dilogarithms in Lemma~\ref{lem:local-prod} cancel identically! The remaining exponential action is $A/z$, while the prefactor is
+\[
+\frac{\Gamma(c_1)}{\sqrt{2\pi}}\,(1-\eta)^{-c_1}\,(mz)^{c_1-1/2}\bigl(1 + O(|z|)\bigr).
+\]
+Since $\Re c_1 = \alpha_0 + u\Re(t/z) \ge \alpha_0 > 0$, Gaussian integration with $\phi = t^{3/2}y$ yields
+\[
+\zeta^{-n} \frac{\Gamma(\alpha_0+u)}{2\pi\sqrt{2mn}}\,\left(\frac{mt}{1-\zeta^b}\right)^{\alpha_0+u} e^{2\sqrt{An}}\bigl(1 + O(t)\bigr),
+\]
+which is smaller than~\eqref{eq:principal-integral} by a factor $O(t^{\alpha_0+u}) = O(n^{-\alpha_0/2})$. Adding the symmetric $\eta = 1 \neq \xi$ arcs, combining with Lemma~\ref{lem:minor-arcs}, and setting $u=v=0$ establishes both~\eqref{eq:all-param-leading} and~\eqref{eq:secondary-arcs}.
+\end{proof}
+
+\begin{example}[Secondary oscillations at $(a,b,m)=(2,3,6)$]\label{ex:236}
+For $(2,3,6)$, we have $d=1$, $\alpha_0 = 1/3$, $\beta_0 = 1/2$, and $t = \pi/(6\sqrt{n})$. The root $\zeta = -1$ satisfies $\zeta^2 = 1 \neq \zeta^3 = -1$, contributing the parity term $(-1)^n (3t)^{1/3}\Gamma(5/6)/\Gamma(1/2) \asymp (-1)^n n^{-1/6}$, while the primitive cube roots $\zeta = e^{\pm 2\pi i/3}$ satisfy $\zeta^3 = 1 \neq \zeta^2$, contributing an $O(t^{1/2})$ oscillation. At $n=4799$ and $n=4800$, the exact ratios $c(2,3,6;n)/L_{2,3,6}(n)$ are $0.786589$ and $1.313180$; including the two secondary sums from~\eqref{eq:secondary-arcs} predicts $0.784453$ and $1.311954$. Table~\ref{tab:all-param} summarizes finite-size ratios across four parameter triples.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\caption{Exact count ratios $c(a,b,m;n)/L_{a,b,m}(n)$ and largest absolute error among the three marked expectations $\E_n[U_n]$, $\E_n[V_n]$, $\E_n[U_n V_n]$ at $n=4800$.}\label{tab:all-param}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$(a,b,m)$ & $n=120$ & $n=1200$ & $n=4800$ & Max moment error ($n=4800$) \\
+\midrule
+$(3,8,11)$ & $1.039778$ & $1.006821$ & $1.003471$ & $0.004877$ \\
+$(1,1,3)$  & $1.000913$ & $1.000880$ & $1.000443$ & $0.001735$ \\
+$(2,3,6)$  & $1.666635$ & $1.415255$ & $1.313180$ & $0.022783$ \\
+$(4,6,12)$ & $1.755774$ & $1.478548$ & $1.360505$ & $0.024234$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Complementary Capsids: Shifted Asymptotics and Sharp Error Rate}\label{sec:capsids}
+
+We now specialize to complementary parameters $a=k$, $b=m-k$ with $0<k<m$ and prove Theorem~\ref{thm:capsid-sharp}. Throughout Subsections~\ref{subsec:capsid-cone}--\ref{subsec:capsid-minus1}, assume $\gcd(m,k)=1$, write $a := k/m$, $b_0 := a - \frac{1}{2}$, $A := \pi^2/(6m)$, and $\alpha := m(\frac{1}{12} - \frac{1}{2}b_0^2)$.
+
+\subsection{Cone asymptotic via Jacobi triple product and Poisson summation}\label{subsec:capsid-cone}
+
+Write $q = e^{-z}$ with $\Re z > 0$ and $Q = q^m = e^{-mz}$. By the Jacobi triple product,
+\[
+F_{m,k}(q) = \frac{(Q;Q)_\infty^2}{J_{m,k}(z)}, \qquad
+J_{m,k}(z) := \sum_{j\in\Z} (-1)^j \exp\!\bigl(-mz(\tfrac{1}{2}j^2 + b_0 j)\bigr).
+\]
+Completing the square $\frac{1}{2}j^2 + b_0 j = \frac{1}{2}(j+b_0)^2 - \frac{1}{2}b_0^2$ and applying Poisson summation to the shifted Gaussian yields
+\[
+J_{m,k}(z) = e^{\frac{1}{2}mz b_0^2}\sqrt{\frac{2\pi}{mz}}
+\sum_{\ell\in\Z} \exp\!\left(-\frac{2\pi^2(\ell - \frac{1}{2})^2}{mz} + 2\pi i(\ell - \tfrac{1}{2})b_0\right).
+\]
+The two smallest dual frequencies $\ell = 0, 1$ share the exponent $-\frac{\pi^2}{2mz}$ and combine to $2\cos(\pi b_0) = 2\sin(\pi a) > 0$, while the next frequencies $\ell = -1, 2$ are smaller by $\exp(-4\pi^2/(mz))$. Combining this with the Dedekind eta inversion identity
+\begin{equation}\label{eq:eta-inv}
+(Q;Q)_\infty = \sqrt{\frac{2\pi}{mz}}\,e^{-\frac{\pi^2}{6mz} + \frac{mz}{24}}
+\bigl(e^{-4\pi^2/(mz)}; e^{-4\pi^2/(mz)}\bigr)_\infty
+\end{equation}
+gives, uniformly on every fixed cone $|\Im z| \le C \Re z$ as $z \to 0$,
+\begin{equation}\label{eq:capsid-cone}
+F_{m,k}(e^{-z}) = K\,z^{-1/2}\,e^{A/z + \alpha z}\Bigl(1 + O\bigl(e^{-4\pi^2\Re(1/z)/m}\bigr)\Bigr),
+\qquad K := \frac{\sqrt{2\pi/m}}{2\sin(\pi a)}.
+\end{equation}
+Notice that the entire algebraic correction series is captured by the single factor $e^{\alpha z}$.
+
+\subsection{Full-circle action spectrum and uniform majorant}\label{subsec:capsid-circle}
+
+For $q = e^{-t+i\theta}$ with $t > 0$, expanding the product logarithm gives
+\begin{equation}\label{eq:log-F-series}
+\log F_{m,k}(q) = \sum_{h=1}^{\infty} \frac{q^{kh} + q^{(m-k)h} - q^{mh}}{h(1 - q^{mh})}.
+\end{equation}
+Because $u e^{-vu}/(1 - e^{-mu})$ is bounded on $u > 0$ for each $v \in \{k, m-k, m\}$, multiplying the $h$th summand of~\eqref{eq:log-F-series} by $t$ yields a uniform Weierstrass $M$-test majorant $C_{m,k}/h^2$ independent of $(t,\theta)$.
+
+\begin{lemma}[Full-circle radial-action spectrum]\label{lem:full-circle}
+Let $t_j \to 0^+$ and $\theta_j \in [-\pi,\pi]$ be any sequence such that $\theta_j \to \theta_0$ and $(\theta_j - \theta_0)/t_j \to w \in [-\infty, +\infty]$.
+\begin{enumerate}[(a)]
+\item If $\theta_0/(2\pi) \notin \Q$ or $|w| = \infty$, then $t_j \log|F_{m,k}(e^{-t_j+i\theta_j})| \to 0$.
+\item If $\theta_0 = 2\pi v/\ell$ in lowest terms ($\gcd(v,\ell)=1$) and $|w| < \infty$, set $g := \gcd(m,\ell)$, $L := \ell/g$, and $u := \{vk/g\} \in [0,1)$. Then
+\begin{equation}\label{eq:circle-limit}
+\lim_{j\to\infty} t_j \log|F_{m,k}(e^{-t_j+i\theta_j})|
+= \frac{A}{1+w^2}\,\frac{1 - 12u(1-u)}{L^2}.
+\end{equation}
+\item For every $\lambda \in (\rho, 1)$ and $C > 0$ with $(1+C^2)^{-1} < \lambda$, we have
+\begin{equation}\label{eq:compactness-bound}
+\sup_{Ct \le |\theta| \le \pi} t \log|F_{m,k}(e^{-t+i\theta})| \le \lambda A
+\end{equation}
+for all sufficiently small $t > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the uniform majorant $C_{m,k}/h^2$, we may take the limit termwise in $t_j \log F_{m,k}(e^{-t_j+i\theta_j})$. If $\theta_0/(2\pi)$ is irrational, then $1 - e^{i m h \theta_0} \neq 0$ for every $h \ge 1$, so every fixed summand tends to $0$. If $\theta_0 = 2\pi v/\ell$, then $m h \theta_0 \in 2\pi\Z$ holds precisely when $L \mid h$, i.e., $h = Lr$ ($r \ge 1$). For $L \nmid h$ the summand tends to $0$; for $h = Lr$, we have $1 - q_j^{mh} = m L r t_j (1 - iw) + o(t_j)$, while $q_j^{kLr} + q_j^{(m-k)Lr} - q_j^{mLr} \to 2\cos(2\pi r u) - 1$. If $|w| = \infty$, every summand tends to $0$; if $|w| < \infty$, summing over $r \ge 1$ via $\sum_{r=1}^{\infty} \frac{\cos(2\pi r u)}{r^2} = \pi^2(\frac{1}{6} - u(1-u))$ gives
+\[
+\lim_{j\to\infty} t_j \log F_{m,k}(e^{-t_j+i\theta_j})
+= \frac{1}{m L^2 (1 - iw)} \sum_{r=1}^{\infty} \frac{2\cos(2\pi r u) - 1}{r^2}
+= \frac{A}{1 - iw}\,\frac{1 - 12u(1-u)}{L^2},
+\]
+whose real part is~\eqref{eq:circle-limit}.
+
+To identify the supremum over nontrivial roots $\theta_0 \not\equiv 0 \pmod{2\pi}$: if $g = 1$, then $u = 0$, $L = \ell \ge s_m$, and the ratio is $\ell^{-2} \le s_m^{-2}$ (attained at $\ell = s_m$). If $g > 1$, then $\gcd(v,g) = \gcd(k,g) = 1$ forces $1/g \le u \le 1 - 1/g$, so $1 - 12u(1-u) \le 1 - 12(g-1)/g^2 \le 1 - 12(m-1)/m^2$ (attained when $\ell = m$, $L=1$, and $vk \equiv \pm 1 \pmod m$). Hence the supremum over all nontrivial roots is precisely $\rho A$.
+
+Finally, if~\eqref{eq:compactness-bound} failed along a sequence $t_j \to 0^+$, passing to a subsequence with $\theta_j \to \theta_0$ and $(\theta_j - \theta_0)/t_j \to w \in [-\infty,\infty]$ would give a limit $\le \rho A < \lambda A$ if $\theta_0 \neq 0$, and $\le \frac{A}{1+C^2} < \lambda A$ if $\theta_0 = 0$ (since $|\theta_j|/t_j \ge C$). This contradiction proves~\eqref{eq:compactness-bound}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:capsid-sharp}(a) and (c)}\label{subsec:capsid-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capsid-sharp}(a)]
+\emph{Upper bound.} Fix any $\lambda \in (\rho, 1)$ and $C > 0$ with $(1+C^2)^{-1} < \lambda$. For $n > -\alpha$, put $s := n + \alpha > 0$ and $t := \sqrt{\lambda A/s}$. In Cauchy's integral on $q = e^{-t+i\theta}$, Lemma~\ref{lem:full-circle}(c) bounds the range $Ct \le |\theta| \le \pi$ by $O(e^{\lambda A/t + nt}) = O(e^{2\sqrt{\lambda As}})$. On $|\theta| \le Ct$ (where $z = t - i\theta$ lies in the cone $|\Im z| \le C\Re z$),~\eqref{eq:capsid-cone} permits replacing $F_{m,k}(e^{-z})$ by $K z^{-1/2} e^{A/z + \alpha z}$ with an error $O(t^{1/2} e^{nt + |\alpha|t})$ because $4\pi^2/m > A$.
+
+Extending the model integral $\frac{1}{2\pi i}\int_{t-iCt}^{t+iCt} K z^{-1/2} e^{A/z + sz}\,dz$ to the full vertical line $\Re z = t$: on the two tails $|\Im z| \ge Ct$, we have $|e^{A/z}| \le e^{A/((1+C^2)t)}$, and one integration by parts against $e^{is\Im z}$ costs at most $O(t^{-5/2})$ while preserving the exponential factor $e^{A/((1+C^2)t) + st} = o(e^{2\sqrt{\lambda As}})$ by the strict inequality $(1+C^2)^{-1} < \lambda$. On the full vertical line, Gaussian integration confirms the exact inverse Laplace transform
+\[
+\frac{1}{2\pi i}\int_{t-i\infty}^{t+i\infty} z^{-1/2}\,e^{A/z + sz}\,dz
+= \frac{\cosh(2\sqrt{As})}{\sqrt{\pi s}} \qquad (s > 0).
+\]
+Since $K/\sqrt{\pi} = (2\sin(\pi a)\sqrt{2m})^{-1}$ and the decaying part $e^{-2\sqrt{As}}$ is negligible, we obtain $|R_{m,k}(n)| = O(e^{2\sqrt{\lambda As}})$. Letting $\lambda \downarrow \rho$ yields $\limsup_{n\to\infty} n^{-1/2}\log|R_{m,k}(n)| \le 2\sqrt{\rho A}$.
+
+\emph{Lower bound (sharpness).} Choose an integer $N > \max(0, 1-\alpha)$ so that
+\[
+f(w) := \frac{K\,e^{2\sqrt{A(w+N+\alpha)}}}{2\sqrt{\pi(w+N+\alpha)}}
+\]
+is holomorphic on $\Re w \ge -1/2$ with growth $O(e^{C_1\sqrt{1+|w|}})$. On the slit plane $\C \setminus [0,\infty)$ with $|\arg(-q)| < \pi$, the Lindel\"of--Mellin integral
+\[
+\Phi(q) := -\frac{1}{2i}\int_{-1/2-i\infty}^{-1/2+i\infty} \frac{f(w)(-q)^w}{\sin(\pi w)}\,dw
+\]
+converges locally uniformly and defines a holomorphic function on $\C \setminus [0,\infty)$. For $|q| < 1$, closing the contour to the right along half-integer vertical lines $\Re w = M + \frac{1}{2}$ ($M \to \infty$) picks up clockwise residues at $w = j \in \Z_{\ge 0}$: since $\operatorname{Res}_{w=j}\frac{(-q)^w}{\sin(\pi w)} = \frac{q^j}{\pi}$, we recover $\Phi(q) = \sum_{j=0}^\infty f(j)q^j$. Multiplying by $q^N$ and adding the finitely many omitted terms shows that $\sum_{n \ge N} M_{m,k}(n)q^n$ extends analytically to $\C \setminus [0,\infty)$ and is therefore $O(1)$ radially along $q = \zeta e^{-t}$ ($t \to 0^+$) at every nontrivial root of unity $\zeta \neq 1$.
+
+Pick a nontrivial root $\zeta \neq 1$ realizing the action $\rho A > 0$ in Lemma~\ref{lem:full-circle}(b). Because the shifted main-term series is $O(1)$ radially at $\zeta$, we have
+\[
+\lim_{t\to 0^+} t\log\left|\sum_{n\ge N} R_{m,k}(n)\,\zeta^n e^{-nt}\right| = \rho A.
+\]
+If $\limsup_{n\to\infty} n^{-1/2}\log|R_{m,k}(n)| < 2\sqrt{\rho A}$, there would exist $0 < B < B' < \rho A$ such that $|R_{m,k}(n)| \le e^{2\sqrt{Bn}}$ for all sufficiently large $n$. Applying the elementary inequality $2\sqrt{Bn} - tn \le \frac{B'}{t} - (1 - \frac{B}{B'})tn$ and summing the geometric series in $n$ would force $\limsup_{t\to 0^+} t\log|\sum R_{m,k}(n)\zeta^n e^{-nt}| \le B' < \rho A$, a contradiction. This proves~\eqref{eq:capsid-limsup}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capsid-sharp}(c)]
+For $g = \gcd(m,k) > 1$, $F_{m,k}(q) = F_{m/g, k/g}(q^g)$, so $\gamma(m,k,n)$ vanishes off $g\Z$ and equals $\gamma(m/g, k/g, n/g)$ on $g\Z$. Thus we may take $g=1$. Put $H(x) := 2\sqrt{A(x+\alpha)} - \frac{1}{2}\log(x+\alpha)$. By~\eqref{eq:capsid-limsup}, $\log\gamma(m,k,n) = H(n) + \log\frac{1}{2\sin(\pi a)\sqrt{2m}} + O(e^{-c\sqrt{n}})$ for $c = 2(1-\sqrt{\rho})\sqrt{A} > 0$. Hence the second difference satisfies $\Delta^2 \log\gamma(m,k,n) = -\frac{\sqrt{A}}{2}n^{-3/2} + O(n^{-2}) < 0$ for all large $n$, giving strict log-concavity. Moreover, setting $\delta(n)^2 := -H''(n)/2 \asymp n^{-3/2}$, every higher derivative satisfies $H^{(r)}(n) = O(n^{1/2-r}) = o(\delta(n)^r)$ for $r \ge 3$, and the exponentially small remainder permits the fixed-order Taylor expansions required by the Hermite limit criterion of Griffin--Ono--Rolen--Zagier~\cite[Theorem~3]{GriffinOnoRolenZagier2019}, yielding eventual hyperbolicity of the degree-$d$ Jensen polynomials.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$q=-1$}{q = -1} oscillation via even/odd product splitting}\label{subsec:capsid-minus1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capsid-sharp}(b)]
+Let $m$ be odd and let $e$ be the even member of $\{k, m-k\}$, so that $s_m = 2$. In $F(q) := F_{m,k}(q)$, the factors with even exponents of $q$ form precisely $E(q) := F_{2m, e}(q)$. For the odd-exponent factors, multiplying at $q$ and $-q$ squares $q$ to $q^2$, giving the exact identity
+\begin{equation}\label{eq:capsid-split}
+F(-q) = \frac{E(q)^2\,F(q^2)}{E(q^2)\,F(q)}.
+\end{equation}
+Applying~\eqref{eq:capsid-cone} to all four factors on the right-hand side at $q = e^{-z}$ ($|\Im z| \le C\Re z$), the action is $2\cdot\frac{A}{2} + \frac{A}{2} - \frac{A}{4} - A = \frac{A}{4}$, the linear $z$-coefficient is $2\alpha_E + 2\alpha - 2\alpha_E - \alpha = \alpha$, the power of $z$ is $-1/2$, and the constant is
+\[
+\frac{K_E^2 K(2z)^{-1/2}}{K_E(2z)^{-1/2} K} = K_E = \frac{\sqrt{\pi/m}}{2\sin(\pi e/(2m))},
+\]
+with relative error $O(e^{-\pi^2\Re(1/z)/m})$. Extracting the $q = -1$ cone integral via the inverse Laplace transform of $z^{-1/2} e^{A/(4z) + sz}$ gives~\eqref{eq:capsid-T2}.
+
+For $(m,k)=(11,3)$, we have $e=8$, $\alpha = 167/264$, and $A = \pi^2/66$. Outside fixed cones around $q=1$ and $q=-1$, Lemma~\ref{lem:full-circle}(b) has supremum $\frac{1}{9}A$ (attained at $q = e^{\pm 2\pi i/3}$, since every $11\mid\ell$ root has action at most $\frac{1}{121}A$). Multiplying the smooth sequence $T_{11,3}^{(2)}(n)$ by $(-1)^n$ shifts its Lindel\"of singularity to $q=-1$, leaving it $O(1)$ at $q = e^{\pm 2\pi i/3}$, so the same upper/lower-bound argument proves that the residual rate drops sharply from $\sqrt{A}$ to $\frac{2}{3}\sqrt{A}$.
+\end{proof}
+
+Numerically, at $n=15{,}000$, the relative error $|\gamma(m,k,n)/M_{m,k}(n) - 1|$ drops from $1.23\times 10^{-3}$ (unshifted) to $3.57\times 10^{-65}$ (shifted) for $(2,1)$, from $1.49\times 10^{-3}$ to $1.75\times 10^{-6}$ for $(31,1)$ (where $\alpha = -601/744$ and the order-$31$ action $1 - 360/961 = 601/961$ dominates $1/4$), and for $(11,3)$ from $1.98\times 10^{-3}$ (unshifted) to $1.58\times 10^{-21}$ (shifted) and further to $1.15\times 10^{-27}$ after subtracting $T_{11,3}^{(2)}(n)$.
+
+\section{Fixed-Size Beta Limit Law and \texorpdfstring{$n^{1/4}$}{n\textasciicircum(1/4)} Transverse Fluctuations}\label{sec:fluctuations}
+
+\subsection{Proof of Theorem~\ref{thm:beta-law}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:beta-law}]
+By the reduction at the start of Section~\ref{sec:all-param}, we may assume $d = \gcd(a,b,m) = 1$. Since $h_n = \pi\sqrt{m/(6n)} = mt$ with $t = \sqrt{A/n}$, the mixed moments of $(U_n, V_n) = (e^{-h_n W}, e^{-h_n S})$ for nonnegative integers $u,v \in \Z_{\ge 0}$ are given by
+\[
+\E_n\bigl[U_n^u V_n^v\bigr]
+= \frac{[q^n]P_{a,b,m}(e^{-mtu}, e^{-mtv}; q)}{[q^n]P_{a,b,m}(1, 1; q)}.
+\]
+By~\eqref{eq:principal-integral}, Lemma~\ref{lem:minor-arcs}, and the nontrivial-arc bounds proved in Section~\ref{sec:all-param}, this ratio converges as $n \to \infty$ to
+\[
+\frac{\Bfun(a/m + u,\, b/m + v)}{\Bfun(a/m,\, b/m)} = \E\bigl[B^u (1-B)^v\bigr],
+\qquad B \sim \operatorname{Beta}(a/m, b/m).
+\]
+Because $[0,1]^2$ is compact, polynomials in $(u_1,u_2)$ are dense in $C([0,1]^2)$ by the Stone--Weierstrass theorem, so convergence of all joint moments $(u,v) \in \Z_{\ge 0}^2$ implies weak convergence $(U_n, V_n) \Rightarrow (B, 1-B)$.
+
+Parts (a) and (b) follow immediately by the continuous mapping theorem, since $\PP(B \in \{0,1\}) = 0$, $mWS/n = \frac{6}{\pi^2}(-\log U_n)(-\log V_n)$, and $h_n(W-S) = \log(V_n/U_n)$.
+
+For part (c), assume $a + b = m$ with $g = \gcd(a,m) = 1$ (reducing by $g$ preserves $W, S, h_n$). Let $F(X,Y;q) := P_{a,m-a,m}(X,Y;q)$ and $F_{ij}(q) := (X\partial_X)^i(Y\partial_Y)^j F(X,Y;q)\big|_{X=Y=1}$. Writing $q = e^{-z}$, $h = mz$, $\alpha_0 = a/m$, and $\beta_0 = 1 - \alpha_0$, we claim that on any fixed Stolz sector $|\arg z| \le \delta < \pi/2$ and a sufficiently small complex bidisc around $(u,v) = (0,0)$,
+\begin{equation}\label{eq:bidisc-limit}
+\frac{F(e^{-hu}, e^{-hv}; e^{-z})}{F(1,1; e^{-z})}
+\longrightarrow \frac{\Bfun(\alpha_0+u, \beta_0+v)}{\Bfun(\alpha_0, \beta_0)}
+\qquad (z \to 0)
+\end{equation}
+uniformly. Indeed, setting $H_h(c) := \sum_{\ell=0}^{\infty} \frac{h}{e^{h(\ell+c)} - 1}$, the $u$-derivative of the logarithm of the left-hand side of~\eqref{eq:bidisc-limit} is $H_h(1+u+v) - H_h(\alpha_0+u)$. On a sufficiently small bidisc, $\Re(h(\ell+c)) \ge c_\delta |h|(\ell+1)$ along the line segment joining $c = \alpha_0+u$ to $c = 1+u+v$, so the $c$-derivative of $\frac{h}{e^{h(\ell+c)}-1}$ is bounded in modulus by $C_\delta (\ell+1)^{-2}$. By dominated convergence, the $u$-derivative converges uniformly to $\psi(\alpha_0+u) - \psi(1+u+v) = \partial_u \log \Bfun(\alpha_0+u,\beta_0+v)$ (and symmetrically for $v$); integrating from $(0,0)$ yields~\eqref{eq:bidisc-limit}.
+
+By Cauchy's integral formula on a smaller bidisc and~\eqref{eq:capsid-cone}, for $d_{ij} := i+j$ we obtain
+\[
+F_{ij}(e^{-z}) \sim K m^{-d_{ij}} M_{ij}\,z^{-1/2 - d_{ij}} e^{A/z}, \qquad
+M_{ij} := \E\bigl[(-\log B)^i (-\log(1-B))^j\bigr] > 0.
+\]
+At any nontrivial $m$th root $\xi \neq 1$, we have $\log F(1,1;\xi e^{-z}) = A_\xi/z + O_\delta(\log(1/|z|))$ with $A_\xi < A$, and each log-mark derivative of order $D \ge 1$ is bounded by $O_\delta(|z|^{-D}(1+|\log|z||))$, so $F_{ij}(\xi e^{-z})$ is exponentially negligible compared to $F_{ij}(e^{-z})$. Moreover, every nonempty summand in~\eqref{eq:copartition-gf} carries a denominator factor $1 - q^m$, so the coefficients of $F_{ij}(q) - F_{ij}(0)$ are nondecreasing along residue classes modulo $m$. Applying the residue-class Ingham Tauberian theorem~\cite[Theorem~1.4]{SchlosserZhou2025} to $F_{ij}$ and taking the ratio with $F_{00}$ yields $\E_n[W^i S^j] \sim h_n^{-i-j} M_{ij}$. In particular, since $\Cov(-\log B, -\log(1-B)) = -\psi_1(\alpha_0+\beta_0) = -\psi_1(1) = -\pi^2/6$, we obtain $\Cov_n(W,S)/n \to -\frac{6}{\pi^2 m}\cdot \frac{\pi^2}{6} = -1/m$.
+\end{proof}
+
+Table~\ref{tab:beta-11-3} illustrates the convergence of Theorem~\ref{thm:beta-law} for the Lost Notebook parameters $(m,k)=(11,3)$ via exact pair-by-pair enumeration.
+
+\begin{table}[ht]
+\centering
+\caption{Exact fixed-size statistics for $(3,8,11)$-copartitions, confirming Theorem~\ref{thm:beta-law} and $n^{-1/4}$ transverse scaling of $U_n + V_n - 1$.}\label{tab:beta-11-3}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Size $n$ & $\E_n[U_n]$ & $\E_n[V_n]$ & $\E_n[U_n V_n]$ & $\operatorname{RMS}(U_n+V_n-1)$ & $\Cov_n(h_n W, h_n S)$ \\
+\midrule
+$550$   & $0.2833305$ & $0.7411743$ & $0.1070390$ & $0.0957616$ & $-1.5698239$ \\
+$2{,}200$ & $0.2781663$ & $0.7344325$ & $0.1030626$ & $0.0680129$ & $-1.6065455$ \\
+$8{,}800$ & $0.2754795$ & $0.7308870$ & $0.1011432$ & $0.0479723$ & $-1.6255407$ \\
+Limit   & $0.2727273$ & $0.7272727$ & $0.0991736$ & $0$         & $-1.6449341$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:transverse}}
+
+By the gcd reduction, assume $g = \gcd(m,k) = 1$, and write $a := k/m$, $b := 1-a$, $A := \pi^2/(6m)$, $t := \pi/\sqrt{6mn} = \sqrt{A/n}$, and $W_n := n^{1/4}(U_n + V_n - 1)$.
+
+\begin{lemma}[Strict positivity and boundedness of $\sigma^2$]\label{lem:sigma-pos}
+For every $u \in (0,1)$, $H(u)^2 < 2u(1-u)$. Consequently,
+\[
+0 < \pi\sqrt{\frac{m}{6}}\left(1 - \frac{6}{\pi^2}\right) u(1-u)
+< \sigma^2(u)
+< \frac{\pi}{4}\sqrt{\frac{m}{6}}
+\qquad (u \in (0,1)).
+\]
+\end{lemma}
+
+\begin{proof}
+For all $x > 0$, the strict inequality $x < 2\sinh(x/2) = e^{x/2} - e^{-x/2}$ holds. Setting $x = -\log u$ for $u \in (0,1)$ gives $-\log u < (1-u)/\sqrt{u}$, so $-u\log u < (1-u)\sqrt{u}$. Adding the symmetric inequality for $1-u$ yields
+\[
+H(u) < \sqrt{u(1-u)}\bigl(\sqrt{u} + \sqrt{1-u}\bigr).
+\]
+By Cauchy--Schwarz, $(\sqrt{u} + \sqrt{1-u})^2 \le 2(u + 1 - u) = 2$, hence $H(u)^2 < 2u(1-u)$. Therefore $u(1-u) - \frac{3}{\pi^2}H(u)^2 > (1 - \frac{6}{\pi^2})u(1-u) > 0$, while $u(1-u) \le 1/4$ gives the upper bound.
+\end{proof}
+
+\begin{lemma}[All-orders Mellin expansion of the marked ratio]\label{lem:mellin-all-orders}
+For complex $x,y$ near fixed nonnegative reals and $h = mz$ in a sufficiently small fixed cone around $(0,\infty)$, define
+\[
+R(h; x,y) := \frac{F(e^{-hx}, e^{-hy}; e^{-z})}{F(1,1; e^{-z})}, \qquad
+M(x,y) := \frac{\Bfun(a+x, b+y)}{\Bfun(a,b)}.
+\]
+For every integer $J \ge 1$, uniformly on sufficiently small complex neighborhoods of $(x,y)$ and small cones around $\R_{>0}$,
+\begin{equation}\label{eq:log-R-exp}
+\log R(h; x,y) = \log M(x,y) + \sum_{j=1}^{J} h^j P_j(x,y) + O\bigl(|h|^{J+1/2}\bigr),
+\end{equation}
+where $P_j(x,y)$ is a polynomial of total degree $\deg P_j \le j+1$ given by
+\[
+P_j(x,y) = \frac{(-1)^j}{j!}\,\zeta(1-j)\,C_{x,y}(-j),
+\]
+with $C_{x,y}(s) := \zeta(s,a+x) - \zeta(s,a) + \zeta(s,b+y) - \zeta(s,b) - \zeta(s,1+x+y) + \zeta(s,1)$. In particular,
+\begin{equation}\label{eq:P1-exact}
+P_1(x,y) = \frac{1}{2}(xy + bx + ay).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding the logarithms of the six Pochhammer factors in $R(h;x,y)$ and Mellin-inverting gives
+\[
+\log R(h; x,y) = \frac{1}{2\pi i}\int_{(2)} \Gamma(s)\,\zeta(s+1)\,C_{x,y}(s)\,h^{-s}\,ds.
+\]
+The simple poles of the six Hurwitz zeta functions at $s=1$ cancel identically in $C_{x,y}(s)$. At $s=0$, $C_{x,y}(0) = -(a+x-a+b+y-b-(1+x+y)+1) = 0$ and $C'_{x,y}(0) = \log M(x,y)$ by Lerch's formula $\zeta'(0,c) = \log(\Gamma(c)/\sqrt{2\pi})$, while $\Gamma(s)\zeta(s+1) = s^{-2} + O(1)$, so the residue at $s=0$ is $\log M(x,y)$. Shifting the contour to $\Re s = -J - 1/2$ picks up simple poles at $s = -j$ ($1 \le j \le J$) with residues $h^j P_j(x,y)$.
+
+To bound the shifted vertical integral uniformly, apply Euler--Maclaurin of order $J+2$ to each Hurwitz tail: on sufficiently narrow complex neighborhoods of the real shifts, $|\arg(\ell+c)| \le \delta_0$ uniformly, so $|C_{x,y}(-J-\frac{1}{2}+i\tau)|$ is bounded by a polynomial in $|\tau|$ times $e^{\delta_0 |\tau|}$. Choosing $\delta_0$ and the cone angle small enough that $\delta_0 + |\arg h| < \pi/2$, Stirling's decay $e^{-\frac{\pi}{2}|\tau|}$ of $\Gamma(s)$ dominates the integrand and yields $O(|h|^{J+1/2})$.
+
+Finally, $\zeta(-j, c) = -\frac{B_{j+1}(c)}{j+1}$ is a polynomial in $c$ of degree $j+1$, so $\deg P_j \le j+1$. For $j=1$, $\zeta(0) = -1/2$ and $B_2(c) = c^2 - c + 1/6$ give
+\[
+P_1(x,y) = -\frac{1}{4}\Bigl[(a+x)^2 - a^2 + (b+y)^2 - b^2 - (1+x+y)^2 + 1\Bigr]
+= \frac{1}{2}(xy + bx + ay),
+\]
+using $a+b = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transverse}]
+Fix $p \in \Z_{\ge 0}$ and a polynomial $f(u_1,u_2)$, and put $L := f G^p$ where $G(u_1,u_2) := u_1 + u_2 - 1$. Writing $L(u_1,u_2) = \sum c_{i\ell} u_1^i u_2^\ell$ (a finite sum), set $v := t/z$ and
+\[
+R_L(h,v) := \sum c_{i\ell}\,R(h; iv, \ell v)
+= \frac{\sum c_{i\ell}\,F(e^{-mit}, e^{-m\ell t}; e^{-z})}{F(1,1; e^{-z})},
+\]
+so that the Cauchy integrand for $\E_n[L(U_n,V_n)]$ has numerator $R_L(h,v)\,F(1,1;e^{-z}) e^{nz}$.
+
+Let $E_1 := u_1 \partial_{u_1}$ and $E_2 := u_2 \partial_{u_2}$ be the Euler differential operators. Because $E_1, E_2$ act on $u_1^i u_2^\ell$ by multiplication by $i, \ell$, and $M(iv,\ell v) = \E[B^{iv}(1-B)^{\ell v}]$, choosing $J > p/2$ in Lemma~\ref{lem:mellin-all-orders} and expanding $\exp(\sum_{j=1}^J h^j P_j(vE_1, vE_2))$ through order $h^J$ yields
+\begin{equation}\label{eq:RL-operator}
+R_L(h,v) = \E\!\left[\left.\left(\sum_{j=0}^{J} h^j \mathcal{D}_j(v)\right) L(u_1,u_2)\right|_{(u_1,u_2)=(B^v, (1-B)^v)}\right] + O_L\bigl(|h|^{J+1/2}\bigr),
+\end{equation}
+where $\mathcal{D}_j(v)$ is the coefficient of $h^j$ in $\exp(\sum_{r=1}^J h^r P_r(vE_1, vE_2))$. Since $\deg P_r \le r+1 < 2r$ for every $r \ge 2$ while $\deg P_1 = 2$, the differential order of $\mathcal{D}_j(v)$ is at most $2j$, and its \emph{unique} term of top order $2j$ comes from $\frac{1}{j!} P_1(vE_1, vE_2)^j$'s highest-order piece $\frac{1}{2^j j!} v^{2j} (E_1 E_2)^j$, whose leading derivative term is
+\begin{equation}\label{eq:top-operator}
+\frac{v^{2j} (u_1 u_2)^j}{2^j j!}\,\partial_{u_1}^j \partial_{u_2}^j.
+\end{equation}
+
+On the circle $q = e^{-t+i\theta}$ ($z = t - i\theta$), each fixed marked product $F(e^{-mit}, e^{-m\ell t}; q)$ differs in logarithm from $F(1,1;q)$ by $O(1 + |\log t|)$ uniformly in $\theta \in [-\pi,\pi]$ (bounding $|1-q^{mr}| \ge 1-e^{-mrt}$ and $|e^{-mitr}-1| \ll \min(tr,1)$). Thus all finitely many marked products inherit the exponential gap of Lemma~\ref{lem:full-circle}(c) outside $|\theta| \le Ct$, while on $t^{3/2}\log(1/t) \le |\theta| \le Ct$ the saddle decay $\exp(-c'\theta^2/t^3)$ absorbs any fixed polynomial in $1/t$.
+
+On the central arc $|\theta| \le t^{3/2}\log(1/t)$, put $\theta = t^{3/2}y$ so that $z = t(1 - i\sqrt{t}\,y)$, $h = mt(1 + O(\sqrt{t}|y|))$, and $v = t/z = 1 + i\sqrt{t}\,y + O(t y^2)$. For $u \in (0,1)$ and $v$ near $1$, uniform endpoint control holds: since $s^{\Re v}|\log s|^r$ is bounded on $(0,1)$ for each fixed $r \ge 0$, Taylor's theorem gives
+\[
+u^v + (1-u)^v - 1 = -(v-1)H(u) + O(|v-1|^2)
+\]
+uniformly for $u \in (0,1)$. In~\eqref{eq:RL-operator}:
+\begin{itemize}
+\item For $2j > p$, $h^j = O(t^j) = o(t^{p/2})$ and all derivatives of $L$ are bounded on $(0,1)^2$.
+\item For $2j \le p$, any differential operator of order $< 2j$ applied to $L = f G^p$ leaves at least $p - 2j + 1$ powers of $G$, contributing $O(t^j |v-1|^{p-2j+1}) = O(t^{(p+1)/2}|y|^{p-2j+1}) = o(t^{p/2})$.
+\item Only the top-order term~\eqref{eq:top-operator} with all $2j$ derivatives falling on $G^p$ survives at scale $t^{p/2}$, producing
+\begin{align*}
+\frac{p!}{(p-2j)!\,2^j j!}\,h^j (u_1 u_2)^j f(u_1,u_2)\,G^{p-2j}
+&= t^{p/2}\,\frac{p!}{(p-2j)!\,2^j j!}\,f(B,1-B)\,\bigl(mB(1-B)\bigr)^j \\
+&\quad \times \bigl(-i y H(B)\bigr)^{p-2j} + o(t^{p/2}).
+\end{align*}
+\end{itemize}
+Moreover, $|R_L(h,v)|/t^{p/2}$ is bounded uniformly on $|y| \le \log(1/t)$ by $C_{L}(1 + |y|)^{p+2}$, while the normalized Cauchy kernel $e^{nz}F(1,1;e^{-z})/(e^{2A/t}K t^{-1/2})$ converges to $e^{-Ay^2}$ and is dominated by $C e^{-c y^2}$. By dominated convergence,
+\begin{align*}
+\lim_{n\to\infty} t^{-p/2}\,\E_n\bigl[f(U_n,V_n)&(U_n+V_n-1)^p\bigr] \\
+&= \E\!\left[f(B,1-B)\,p!\,[s^p]\,\exp\!\left(\frac{m}{2}B(1-B)s^2\right)
+  \frac{\int_\R e^{-Ay^2 - i H(B)ys}\,dy}{\int_\R e^{-Ay^2}\,dy}\right] \\
+&= \E\!\left[f(B,1-B)\,p!\,[s^p]\,\exp\!\left(\frac{1}{2}\Bigl(mB(1-B) - \frac{H(B)^2}{2A}\Bigr)s^2\right)\right].
+\end{align*}
+Since $n^{1/4} = A^{1/4} t^{-1/2}$ and $A^{1/2}\bigl(m u(1-u) - \frac{H(u)^2}{2A}\bigr) = \pi\sqrt{\frac{m}{6}}\bigl[u(1-u) - \frac{3}{\pi^2}H(u)^2\bigr] = \sigma^2(u)$, we conclude that for all integers $p \ge 0$ and all polynomials $f$,
+\begin{equation}\label{eq:joint-moments}
+\lim_{n\to\infty} \E_n\bigl[f(U_n,V_n)\,W_n^p\bigr]
+= \E\bigl[f(B,1-B)\,(\sigma(B)G)^p\bigr].
+\end{equation}
+
+Finally, we upgrade all-orders joint moment convergence~\eqref{eq:joint-moments} to weak convergence~\eqref{eq:transverse-weak}. Because $(U_n,V_n)$ takes values in the compact square $[0,1]^2$ and $\sup_n \E_n[W_n^2] < \infty$, the sequence $\{(U_n, V_n, W_n)\}_{n\ge 1}$ is tight in $\R^3$. By Prokhorov's theorem, every subsequence has a further weakly convergent subsequence with some limit $(X_1, X_2, X_3)$. Since $\sup_n \E_n[W_n^{2p}] < \infty$ for every $p \ge 1$, every monomial $U_n^i V_n^j W_n^p$ is uniformly integrable, so $(X_1, X_2, X_3)$ has the exact same joint moments as $(B, 1-B, \sigma(B)G)$. By Lemma~\ref{lem:sigma-pos}, $\sigma(B) \le M_0 := \bigl(\frac{\pi}{4}\sqrt{\frac{m}{6}}\bigr)^{1/2}$ almost surely, so the joint moment generating function of $(B, 1-B, \sigma(B)G)$ satisfies
+\begin{align*}
+\E\bigl[\exp(t_1 B + t_2(1-B) + t_3\sigma(B)G)\bigr]
+&= \E\bigl[\exp(t_1 B + t_2(1-B) + \tfrac{1}{2}\sigma^2(B)t_3^2)\bigr] \\
+&\le \exp\!\bigl(|t_1| + |t_2| + \tfrac{1}{2}M_0^2 t_3^2\bigr) < \infty
+\end{align*}
+for all $(t_1,t_2,t_3) \in \C^3$ (i.e., it is entire on $\C^3$). Consequently, for every linear combination $c_1 B + c_2(1-B) + c_3\sigma(B)G$, its distribution is uniquely determined by its moments; by the Cram\'er--Wold device, $(X_1,X_2,X_3) \overset{d}{=} (B, 1-B, \sigma(B)G)$. Hence~\eqref{eq:transverse-weak} holds. Uniform polynomial approximation on $[0,1]^2$ (bounded by the $f=1$ second-moment limit) extends the second-moment limit to all continuous $f$.
+\end{proof}
+
+Table~\ref{tab:transverse} compares finite-size weighted transverse moments against the limits predicted by Theorem~\ref{thm:transverse} for $(m,k)=(11,3)$ and $(5,2)$. In the $(11,3)$ Lost Notebook family, the unconditional limiting kurtosis is $\E[\sigma^4(B)]\cdot 3 / (\E[\sigma^2(B)])^2 = 3\cdot 0.074251 / (0.214372)^2 \approx 4.84713$, reflecting the genuine mixing of position-dependent Gaussian amplitudes along the curve.
+
+\begin{table}[ht]
+\centering
+\caption{Finite-size weighted transverse moments $\sqrt{n}\,\E_n[f(U_n,V_n)(U_n+V_n-1)^2]$ and unweighted fourth moment $n\,\E_n[(U_n+V_n-1)^4]$ versus Theorem~\ref{thm:transverse}.}\label{tab:transverse}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(m,k)$ & Size $n$ & $f=1$ & $f=U$ & $f=V$ & Fourth moment \\
+\midrule
+$(11,3)$ & $550$   & $0.215062$ & $0.102745$ & $0.136602$ & $0.234346$ \\
+         & $2{,}200$ & $0.216967$ & $0.097216$ & $0.133788$ & $0.248132$ \\
+         & $8{,}800$ & $0.215885$ & $0.092278$ & $0.130779$ & $0.236478$ \\
+         & Limit   & $\mathbf{0.214372}$ & $\mathbf{0.087006}$ & $\mathbf{0.127366}$ & $\mathbf{0.222752}$ \\
+\addlinespace
+$(5,2)$  & $500$   & $0.176810$ & $0.090505$ & $0.103026$ & $0.143330$ \\
+         & $2{,}000$ & $0.175177$ & $0.085174$ & $0.098649$ & $0.134713$ \\
+         & $8{,}000$ & $0.174069$ & $0.082262$ & $0.096196$ & $0.129455$ \\
+         & Limit   & $\mathbf{0.172765}$ & $\mathbf{0.079194}$ & $\mathbf{0.093571}$ & $\mathbf{0.123573}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Signed Crank-Difference Asymptotics: Right-Margin \texorpdfstring{$q\cB_8(q)$}{q B\_8(q)} and the Entry 3.7.1 Family}\label{sec:B8}
+
+We now turn to the right-margin generating function $q\cB_8(q) = \sum_{n=0}^{\infty} b(n)q^n$ on Lost Notebook page~86~\cite{Helminen2026LN86}. Writing $J_{r,m}(q) := (q^r, q^{m-r}, q^m; q^m)_\infty$, we have
+\begin{equation}\label{eq:B8-J-form}
+q\cB_8(q) = q\,\frac{(q^{11};q^{11})_\infty^2\,J_{1,11}(q)}{J_{4,11}(q)\,J_{5,11}(q)}
+= q^{-191/264}\,\frac{\eta(11\tau)^2\,\Theta_1(\tau)}{\Theta_4(\tau)\,\Theta_5(\tau)},
+\end{equation}
+where $\Theta_r(\tau) := q^{(11-2r)^2/88} J_{r,11}(q)$ is the modular theta factor of weight $1/2$.
+
+It is important to distinguish $q\cB_8(q)$ sharply from the unsigned copartition counts of Sections~\ref{sec:all-param}--\ref{sec:fluctuations}: its coefficient $b(2) = -1$ is negative (the unique negative coefficient for $n \le 15{,}000$, with the last zero at $n = 44$), it has three numerator and four denominator Pochhammer products, and combinatorially it is the signed mod-$11$ crank-difference generating function $b(n) = M(1,11,11n+8) - M(0,11,11n+8)$~\cite{Borozenets2024,BringmannPandey2024,Helminen2026LN86}. Nevertheless, the analytic machinery of Section~\ref{sec:capsids} adapts cleanly and reveals a striking spectral phenomenon: \emph{every} root of unity whose order is divisible by $11$ decays exponentially.
+
+\subsection{Proof of Theorem~\ref{thm:B8-asymptotics}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B8-asymptotics}]
+\emph{Step 1: Modular shift and cone asymptotic.}
+For $q = e^{-z}$ ($\Re z > 0$), applying Jacobi's triple product and Poisson summation to $J_{r,11}(e^{-z})$ (as in Subsection~\ref{subsec:capsid-cone} with $b_r = \frac{r}{11} - \frac{1}{2}$) yields
+\begin{equation}\label{eq:Jr11-cone}
+J_{r,11}(e^{-z}) = 2\sin\!\left(\frac{\pi r}{11}\right)\sqrt{\frac{2\pi}{11z}}\,
+\exp\!\left(-\frac{\pi^2}{22z} + \frac{(11-2r)^2}{88}z\right)\Bigl(1 + O\bigl(e^{-4\pi^2\Re(1/z)/11}\bigr)\Bigr)
+\end{equation}
+uniformly on every fixed cone $|\Im z| \le C\Re z$. Combining~\eqref{eq:Jr11-cone} for $r=1,4,5$ with~\eqref{eq:eta-inv} squared for $(q^{11};q^{11})_\infty^2$, the $z^{-1}$ exponent is $-\frac{2\pi^2}{66z} + \frac{\pi^2}{22z} = \frac{\pi^2}{66z} = \frac{A}{z}$, while the linear $z$-coefficient is
+\[
+-1 + \frac{11}{12} + \frac{(11-2\cdot 1)^2 - (11-2\cdot 4)^2 - (11-2\cdot 5)^2}{88}
+= -1 + \frac{11}{12} + \frac{81 - 9 - 1}{88} = \frac{191}{264} = \alpha_{\cB}.
+\]
+Thus, uniformly on $|\Im z| \le C\Re z$,
+\begin{equation}\label{eq:B8-cone}
+q\cB_8(e^{-z}) = K_{\cB}\,z^{-1/2}\,e^{A/z + \alpha_{\cB}z}
+\Bigl(1 + O\bigl(e^{-4\pi^2\Re(1/z)/11}\bigr)\Bigr), \quad
+K_{\cB} := \frac{\sqrt{2\pi/11}\,\sin(\pi/11)}{2\sin(4\pi/11)\sin(5\pi/11)}.
+\end{equation}
+Inverting $z^{-1/2}e^{A/z + sz}$ gives the shifted main term $M_{\cB}(n)$ in~\eqref{eq:B8-main}.
+
+\emph{Step 2: Full-circle action spectrum (part (a) and part (b)).}
+Expanding $\log\cB_8(q)$ for $q = e^{-t+i\theta}$ gives
+\[
+\log\cB_8(q) = \sum_{h=1}^{\infty}
+\frac{q^{4h} + q^{5h} + q^{6h} + q^{7h} - q^{h} - q^{10h} - q^{11h}}{h(1 - q^{11h})}.
+\]
+As in Lemma~\ref{lem:full-circle}, multiplying by $t$ admits a uniform majorant $C/h^2$ independent of $(t,\theta)$. At $\zeta = e^{2\pi i v/\ell}$ with $\gcd(v,\ell)=1$, let $g = \gcd(11,\ell)$ and $L = \ell/g$, and define the normalized Fourier sum
+\[
+S(x) := \frac{6}{\pi^2}\sum_{j=1}^{\infty}\frac{\cos(2\pi j x)}{j^2} = 1 - 6\{x\}(1-\{x\}).
+\]
+Then $\lim_{t\to 0^+} t\log|q\cB_8(\zeta e^{-t})| = r(\ell,v)A$, where:
+\begin{itemize}
+\item If $11 \nmid \ell$ ($g=1, L=\ell$), all residue phases equal $1$, so $r(\ell,v) = \frac{4 - 3}{\ell^2} = \frac{1}{\ell^2} > 0$.
+\item If $11 \mid \ell$ ($g=11, L=\ell/11$), pairing conjugate residues $4,7$, $5,6$, and $1,10$ gives
+\[
+r(\ell,v) = \frac{r_{11}(v)}{L^2}, \qquad
+r_{11}(v) := 2S\!\left(\frac{4v}{11}\right) + 2S\!\left(\frac{5v}{11}\right) - 2S\!\left(\frac{v}{11}\right) - 1.
+\]
+\end{itemize}
+Evaluating $r_{11}(v)$ over $v \in \{1,\dots,10\}$ (symmetric under $v \leftrightarrow 11-v$) gives the five exact negative rationals:
+\begin{align*}
+r_{11}(\pm 1) &= -\frac{455}{121}, &
+r_{11}(\pm 2) &= -\frac{71}{121}, &
+r_{11}(\pm 3) &= -\frac{119}{121}, &
+r_{11}(\pm 4) &= -\frac{23}{121}, &
+r_{11}(\pm 5) &= -\frac{47}{121}.
+\end{align*}
+Hence every root with $11 \mid \ell$ decays exponentially! The second-largest radial action on the entire unit circle is therefore $\rho A = A/4$, attained exclusively at $q = -1$ ($\ell = 2$). Repeating the compactness upper bound and Lindel\"of--Mellin lower bound of Subsection~\ref{subsec:capsid-proof} proves parts (a) and (b).
+
+\emph{Step 3: Exact $\ell=2$ and $\ell=3$ subleading oscillations (part (c)).}
+For $q = -1$, separating the even-exponent factors of $\cB_8(q)$ defines
+\[
+E_{\cB}(q) := \frac{(q^{22};q^{22})_\infty^2\,J_{10,22}(q)}{J_{4,22}(q)\,J_{6,22}(q)},
+\]
+and squaring the odd-exponent factors yields the exact identity
+\begin{equation}\label{eq:B8-split}
+(-q)\cB_8(-q) = -q\,\frac{E_{\cB}(q)^2\,\cB_8(q^2)}{E_{\cB}(q^2)\,\cB_8(q)}.
+\end{equation}
+Applying the cone asymptotic to all four factors at $q = e^{-z}$ gives action $A/4$, preserves the exact linear shift $-1 + 2\alpha_E + 2(\alpha_{\cB}+1) - 2\alpha_E - (\alpha_{\cB}+1) = \alpha_{\cB} = \frac{191}{264}$, and yields constant $-K_{E_{\cB}} = -\frac{\sqrt{\pi/11}\sin(5\pi/11)}{2\sin(2\pi/11)\sin(3\pi/11)}$. Inverting $z^{-1/2} e^{A/(4z) + sz}$ with the phase $(-1)^n$ gives $T_{2,n}^{(\cB)}$ in~\eqref{eq:B8-T2}.
+
+After subtracting $T_{2,n}^{(\cB)}$, the remaining maximum action on the circle is $A/9$, attained at the primitive cube roots $\omega^{\pm 1} = e^{\pm 2\pi i/3}$. Writing $q = \omega e^{-z}$ and splitting the sums in $(q^{11};q^{11})_\infty$ and $J_{r,11}(q)$ into residue classes modulo $6$ before applying Poisson summation gives (noting $\omega^{11} = \omega^{-1} = \bar\omega$):
+\[
+(\bar\omega e^{-11z}; \bar\omega e^{-11z})_\infty
+= \sqrt{\frac{2\pi}{33z}}\,\exp\!\left(-\frac{\pi^2}{594z} + \frac{11z}{24} + \frac{i\pi}{18}\right)\bigl(1 + O(e^{-c'/|z|})\bigr),
+\]
+and for each $r \in \{1,4,5\}$, writing $r^* \in \{1,\dots,10\}$ for the unique residue $3r^* \equiv r \pmod{11}$ (so $(1^*,4^*,5^*) = (4,5,9)$ and $\sin(9\pi/11) = \sin(2\pi/11)$),
+\[
+J_{r,11}(\omega e^{-z})
+= 2\sin\!\left(\frac{\pi r^*}{11}\right)\sqrt{\frac{2\pi}{33z}}\,
+\exp\!\left(-\frac{\pi^2}{198z} + \frac{(11-2r)^2}{88}z + i\phi_r\right)\bigl(1 + O(e^{-c'/|z|})\bigr),
+\]
+where the cubic phases combine with the prefactor $\omega = e^{2\pi i/3}$ to total phase
+\[
+\frac{2\pi}{3} + 2\cdot\frac{\pi}{18} + \phi_1 - \phi_4 - \phi_5 \equiv \frac{11\pi}{18} \pmod{2\pi}.
+\]
+Thus on the cone around $q = \omega$,
+\[
+\omega e^{-z}\cB_8(\omega e^{-z})
+= e^{\frac{11\pi i}{18}}\,\frac{\sqrt{2\pi/11}}{2\sqrt{3}}\,
+\frac{\sin(4\pi/11)}{\sin(2\pi/11)\sin(5\pi/11)}\,z^{-1/2} e^{\frac{A}{9z} + \alpha_{\cB}z}
+\bigl(1 + O(e^{-c'/|z|})\bigr).
+\]
+Adding the conjugate contribution from $q = \bar\omega$ via $\omega^{-n} e^{11\pi i/18} + \bar\omega^{-n} e^{-11\pi i/18} = 2\cos(\frac{2\pi n}{3} - \frac{11\pi}{18})$ and inverting $z^{-1/2}e^{A/(9z) + sz}$ yields $T_{3,n}^{(\cB)}$ in~\eqref{eq:B8-T3}. Removing $T_{2,n}^{(\cB)} + T_{3,n}^{(\cB)}$ leaves the $\ell=4$ roots $q = \pm i$ as the unique maximizers of $r(\ell,v)$ at action $A/16$, giving the sharp residual rate $2\sqrt{A/16} = \frac{1}{2}\sqrt{A}$.
+\end{proof}
+
+Table~\ref{tab:B8-progression} displays the rapid collapse of the relative error for $q\cB_8(q)$ through $n = 15{,}000$, computed at $120$-digit precision.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact coefficient asymptotics and subleading $\ell=2,3$ oscillations for $q\cB_8(q)$ (Theorem~\ref{thm:B8-asymptotics}).}\label{tab:B8-progression}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & Unshifted rel. & Shifted rel. & $\frac{b(n)-M_{\cB}(n)}{T_{2,n}^{(\cB)}}$ & Two-term rel. & $\frac{b(n)-M_{\cB}(n)-T_{2,n}^{(\cB)}}{T_{3,n}^{(\cB)}}$ & Three-term rel. \\
+\midrule
+$200$    & $5.13\times 10^{-3}$ & $2.28\times 10^{-2}$ & $0.9992037$ & $1.86\times 10^{-5}$ & $-0.00671$ & $2.79\times 10^{-3}$ \\
+$2{,}000$  & $6.09\times 10^{-3}$ & $1.69\times 10^{-7}$ & $1.0021597$ & $3.64\times 10^{-10}$ & $0.93588$ & $2.49\times 10^{-11}$ \\
+$5{,}000$  & $3.89\times 10^{-3}$ & $7.28\times 10^{-12}$ & $1.0000802$ & $5.84\times 10^{-16}$ & $0.98995$ & $5.93\times 10^{-18}$ \\
+$15{,}000$ & $2.26\times 10^{-3}$ & $1.48\times 10^{-20}$ & $1.0000001$ & $8.05\times 10^{-28}$ & $0.99936$ & $5.11\times 10^{-31}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unified behavior of the Entry 3.7.1 repeated-letter family}
+
+In Ramanujan's mod-$11$ crank dissection (Entry~3.7.1~\cite[p.~70]{AndrewsBerndt2012}), all five repeated-letter generating functions corresponding to the progressions $11n+r$ ($r \in \{1,2,3,5,8\}$) belong to the common family
+\[
+G_{11;a;b,c}^{(q_0)}(q) := q^{q_0}\,\frac{(q^{11};q^{11})_\infty^2\,J_{a,11}(q)}{J_{b,11}(q)\,J_{c,11}(q)}.
+\]
+Because the five parameter triples $(a;b,c)$ form a single orbit under the multiplicative action of $(\Z/11\Z)^\times/\{\pm 1\}$ on the residue classes modulo $11$, the proof of Theorem~\ref{thm:B8-asymptotics} applies verbatim to all five series.
+
+\begin{proposition}[Unified Entry~3.7.1 repeated-letter asymptotics]\label{prop:entry371}
+For each of the five Entry~3.7.1 repeated-letter series listed in Table~\ref{tab:entry371}, the modular $q$-shift is $\alpha_r = \frac{24r-1}{264}$, the $11$th-root radial action spectrum is the exact same strictly negative set $\bigl\{-\frac{455}{121}, -\frac{119}{121}, -\frac{71}{121}, -\frac{47}{121}, -\frac{23}{121}\bigr\}$, and the shifted main term
+\[
+M_r(n) := \frac{\sin(\pi a/11)}{2\sin(\pi b/11)\sin(\pi c/11)\sqrt{22(n+\alpha_r)}}\,
+\exp\!\left(2\sqrt{\frac{\pi^2}{66}(n+\alpha_r)}\right)
+\]
+captures all algebraic corrections with sharp exponential error rate $\pi/\sqrt{66}$ attained exclusively at $q=-1$.
+\end{proposition}
+
+\begin{proof}
+Multiplying $(a,b,c)$ by a unit $u \in (\Z/11\Z)^\times$ permutes the values of $2S(bv/11)+2S(cv/11)-2S(av/11)-1$ as $v$ runs over $(\Z/11\Z)^\times$, preserving the strictly negative $11$th-root spectrum identically. Direct evaluation of $\frac{11}{12} + \frac{(11-2a)^2 - (11-2b)^2 - (11-2c)^2}{88} - q_0$ gives $\frac{24r-1}{264}$ in each of the five cases, and the remainder of the proof follows Theorem~\ref{thm:B8-asymptotics} word for word.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The five repeated-letter Entry~3.7.1 series $G_{11;a;b,c}^{(q_0)}(q)$ and their $\alpha_r$-shifted relative errors at $n=2{,}000$.}\label{tab:entry371}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Progression & $(a; b, c)$ & $q_0$ & Shift $\alpha_r = \frac{24r-1}{264}$ & Shifted rel.\ error ($n=2{,}000$) \\
+\midrule
+$11n+1$ & $(5; 3, 2)$ & $0$ & $23/264$  & $2.65\times 10^{-8}$ \\
+$11n+2$ & $(3; 4, 1)$ & $0$ & $47/264$  & $1.26\times 10^{-8}$ \\
+$11n+3$ & $(2; 3, 1)$ & $0$ & $71/264$  & $2.56\times 10^{-9}$ \\
+$11n+5$ & $(4; 5, 2)$ & $0$ & $119/264$ & $3.26\times 10^{-8}$ \\
+$11n+8$ & $(1; 4, 5)$ & $1$ & $191/264$ & $1.69\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{AI-Assistance Disclosure}
+AI-assisted symbolic checking, arbitrary-precision numerical verification, and LaTeX drafting were used during preparation; all mathematical proofs, citations, and numerical tables were independently verified by the author.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
